@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="在浏览器中分析音频波形、功率谱与 IIR、FIR 滤波结果，导出可用于课程实验的图表。">
+<title>音频谱分析 · 声音实验室</title><link rel="stylesheet" href="style.css">
+<script defer src="dsp.js"></script><script defer src="app.js"></script></head>
+<body><header><div class="bar"><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>声音实验室</div>
+<span class="private"><i></i> 浏览器本地计算</span></div></header>
+<main><div class="intro"><div><h1>音频谱分析<span>.</span></h1><p>从一段录音，观察时域、频域与数字滤波的变化。</p></div>
+<button id="exportAll" disabled class="export">↓ 导出整组图表</button></div>
+<div class="workspace">
+<aside><section class="panel settings"><h2>音频输入</h2>
+<label id="drop" class="drop"><span class="wave" aria-hidden="true">▂▅▇▃▆▂</span><strong>选择或拖入音频</strong><small>WAV · MP3 · M4A · OGG</small><input id="file" type="file" accept="audio/*,.m4a,.wav,.mp3,.ogg,.flac" aria-label="选择音频文件"></label>
+<p class="hint">音频只在本机处理，支持的格式取决于浏览器。</p>
+<div class="source"><span>当前音频</span><b id="source">合成演示信号</b><button id="demo" class="textbtn">使用演示信号</button></div>
+<form id="form"><h2>滤波器设置</h2>
+<label for="type">滤波类型</label><select id="type"><option value="highpass">高通 · 抑制低频</option><option value="lowpass">低通 · 抑制高频</option></select>
+<div class="fields"><label>阻带边缘 (Hz)<input id="stop" type="number" min="1" max="23999" step="any" value="80" required></label>
+<label>通带边缘 (Hz)<input id="pass" type="number" min="1" max="23999" step="any" value="170" required></label></div>
+<p class="hint">先看原始频谱，再按需要调整。设计目标为阻带衰减 ≥ 30 dB，通带偏差 ≤ 0.5 dB。</p>
+<button class="primary" type="submit">应用参数并分析 <span>→</span></button></form>
+<p id="status" class="status" role="status" aria-live="polite">正在准备演示信号…</p></section></aside>
+<div class="analysis" id="analysis"><div class="metrics"><div><span>分析时长</span><strong id="dur">—</strong></div><div><span>分析采样率</span><strong>48 <small>kHz</small></strong></div>
+<div><span>声道数</span><strong id="ch">—</strong></div><div><span>FFT 点数</span><strong id="fft">—</strong></div></div>
+<article><div class="cardhead"><div><h2>时域波形</h2><p>全声道采样幅度范围</p></div><button class="save" data-plot="time" disabled>下载 PNG</button></div><canvas id="time" role="img" aria-label="原始音频时域波形"></canvas></article>
+<article><div class="cardhead"><div><h2>原始功率谱</h2><p>汉宁窗分段 FFT · 声道功率平均</p></div><button class="save" data-plot="spectrum" disabled>下载 PNG</button></div><canvas id="spectrum" role="img" aria-label="原始音频的功率谱密度"></canvas></article>
+<article><div class="cardhead"><div><h2>滤波器幅频响应</h2><p id="design">巴特沃思 IIR 与凯泽窗 FIR</p></div><button class="save" data-plot="response" disabled>下载 PNG</button></div><canvas id="response" role="img" aria-label="IIR 和 FIR 的幅频响应"></canvas></article>
+<article><div class="cardhead"><div><h2>滤波前后对比</h2><p>统一坐标范围，对照三组时域波形与频谱。</p></div><button class="save" data-plot="compare" disabled>下载 PNG</button></div><canvas id="compare" role="img" aria-label="原始、IIR 和 FIR 的波形与频谱对比"></canvas>
+<div class="tablewrap"><table><caption>频带功率（dBFS）</caption><thead><tr><th>测量范围</th><th>原始</th><th>IIR</th><th>FIR</th></tr></thead>
+<tbody id="bands"></tbody></table></div>
+<p class="hint">低电平显示为较大的负值。阻带功率的下降也可能包含音乐成分，不能直接换算成降噪后的信噪比。</p></article>
+</div></div></main></body></html>
