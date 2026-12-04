@@ -1,7 +1,6 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const fs = 48000;
-const colors = ["#176e66","#b15a2c","#515fa5"];
 const labels = ["原始","IIR","FIR"];
 const plotNames = {time:"时域波形",spectrum:"原始功率谱",response:"滤波器幅频响应",compare:"滤波前后对比"};
 let source, result, worker, revision=0;
@@ -84,6 +83,7 @@ async function run() {
   finally {if(ticket===revision && worker) {worker.terminate(); worker=null;}}
 }
 function plot(id,cv,width,ratio=1) {
+  const colors = [$("originalColor").value, $("iirColor").value, $("firColor").value];
   const compact=width<540, compare=id==="compare";
   const h=compare ? (compact?800:515) : (compact?200:205);
   cv.width=Math.round(width*ratio); cv.height=Math.round(h*ratio);
@@ -206,6 +206,7 @@ $("type").addEventListener("change",()=>{
 $("form").addEventListener("input",()=>{if(result)message("参数已修改，点击「应用参数并分析」更新当前图表。");});
 $("form").addEventListener("submit",e=>{e.preventDefault();run();});
 $("demo").addEventListener("click",demo);
+$("palette").addEventListener("input",redraw);
 $("exportAll").addEventListener("click",()=>download(Object.keys(plotNames)));
 document.querySelectorAll(".save").forEach(b=>b.addEventListener("click",()=>download([b.dataset.plot])));
 let resizeTimer;

@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="在浏览器中分析音频波形、功率谱与 IIR、FIR 滤波结果，导出可用于课程实验的图表。">
-<title>音频谱分析 · 声音实验室</title><link rel="stylesheet" href="style.css">
-<script defer src="dsp.js"></script><script defer src="app.js"></script></head>
+<title>音频谱分析 · 声音实验室</title><link rel="stylesheet" href="style.css?v=palette">
+<script defer src="dsp.js"></script><script defer src="app.js?v=palette"></script></head>
 <body><header><div class="bar"><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>声音实验室</div>
 <span class="private"><i></i> 浏览器本地计算</span></div></header>
 <main><div class="intro"><div><h1>音频谱分析<span>.</span></h1><p>从一段录音，观察时域、频域与数字滤波的变化。</p></div>
@@ -21,6 +21,12 @@
 <p id="status" class="status" role="status" aria-live="polite">正在准备演示信号…</p></section></aside>
 <div class="analysis" id="analysis"><div class="metrics"><div><span>分析时长</span><strong id="dur">—</strong></div><div><span>分析采样率</span><strong>48 <small>kHz</small></strong></div>
 <div><span>声道数</span><strong id="ch">—</strong></div><div><span>FFT 点数</span><strong id="fft">—</strong></div></div>
+<div id="palette" class="panel palette" role="group" aria-labelledby="paletteTitle">
+  <strong id="paletteTitle">谱线颜色</strong>
+  <label><input type="color" id="originalColor" value="#176e66">原始信号</label>
+  <label><input type="color" id="iirColor" value="#b15a2c">IIR</label>
+  <label><input type="color" id="firColor" value="#515fa5">FIR</label>
+</div>
 <article><div class="cardhead"><div><h2>时域波形</h2><p>全声道采样幅度范围</p></div><button class="save" data-plot="time" disabled>下载 PNG</button></div><canvas id="time" role="img" aria-label="原始音频时域波形"></canvas></article>
 <article><div class="cardhead"><div><h2>原始功率谱</h2><p>汉宁窗分段 FFT · 声道功率平均</p></div><button class="save" data-plot="spectrum" disabled>下载 PNG</button></div><canvas id="spectrum" role="img" aria-label="原始音频的功率谱密度"></canvas></article>
 <article><div class="cardhead"><div><h2>滤波器幅频响应</h2><p id="design">巴特沃思 IIR 与凯泽窗 FIR</p></div><button class="save" data-plot="response" disabled>下载 PNG</button></div><canvas id="response" role="img" aria-label="IIR 和 FIR 的幅频响应"></canvas></article>
